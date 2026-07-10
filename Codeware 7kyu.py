@@ -1450,14 +1450,200 @@ print(largest_pair_sum([10,14,2,23,19]))'''
 
 # Given an array of integers , Find the minimum sum which is obtained from summing each Two integers product .
 
-def min_sum(arr):
-    new_list = arr
-    counter = 0
+# def min_sum(arr):
+#     new_list = arr
+#     counter = 0
+#     while arr:
+#         counter+= max(arr)*min(arr)
+#         arr.remove(max(arr))
+#         arr.remove(min(arr))
+#     return counter
+#
+# print(min_sum([12,6,10,26,3,24]))
 
-    while arr:
-        counter+= max(arr)*min(arr)
-        arr.remove(max(arr))
-        arr.remove(min(arr))
-    return counter
 
-print(min_sum([12,6,10,26,3,24]))
+
+# I will give you an integer. Give me back a shape that is as long and wide as the integer. The integer will be a whole number between 1 and 50.
+
+# def generate_shape(n):
+#     counter = ""
+#     for i in range(n-1):
+#         counter += n*"+"+'\n'
+#     return counter.rstrip()
+# print(generate_shape(8))
+
+
+
+# This program tests the life of an evaporator containing a gas.
+# We know the content of the evaporator (content in ml), the percentage of foam or gas lost every day (evap_per_day) and the threshold (threshold) in percentage beyond which the evaporator is no longer useful. All numbers are strictly positive.
+# The program reports the nth day (as an integer) on which the evaporator will be out of use.
+
+
+# def evaporator(content, evap_per_day, threshold):
+#     days = 0
+#     limit = content * threshold / 100  # переводим % в мл
+#     while content > limit:
+#         content *= (1 - evap_per_day / 100)
+#         days += 1
+#     return days
+# print(evaporator(10,10,5))
+
+
+# Some really funny web dev gave you a sequence of numbers from his API response as an sequence of strings
+# You need to cast the whole array to the correct type.
+# Create the function that takes as a parameter a sequence of numbers represented as strings and outputs a sequence of numbers.
+# ie:["1", "2", "3"] to [1, 2, 3]
+# Note that you can receive floats as well.
+
+# def to_float_array(arr):
+#     counter = []
+#     for i in arr:
+#         counter.append(float(i))
+#     return counter
+# print(to_float_array(["1", "2.2", "3.3"]))
+
+
+
+# Given a number, write a function to output its reverse digits. (e.g. given 123 the answer is 321)
+# Numbers should preserve their sign; i.e. a negative number should still be negative when reversed.
+
+
+# def reverse_number(n):
+#     counter = str(n)
+#     if '-' in counter:
+#         new = "".join(list(reversed(counter[1::])))
+#         return int(f'-{new}')
+#     else: return int("".join(list(reversed(counter))))
+# print(reverse_number(-234))
+
+
+
+# Write a function partlist that gives all the ways to divide a list (an array) of at least two elements into two non-empty parts.
+# Each two non empty parts will be in a pair (or an array for languages without tuples or a structin C - C: see Examples test Cases - )
+# Each part will be in a string
+# Elements of a pair must be in the same order as in the original array.
+
+
+# def partlist(arr):
+#     counter = []
+#     for i in range(1,len(arr)):
+#         left = " ".join(arr[:i:])
+#         right = " ".join(arr[i::])
+#         counter.append((left,right))
+#     return counter
+# print(partlist(["I", "wish", "I", "hadn't", "come"]))
+
+
+# Happy Holidays fellow Code Warriors!
+# Santa's senior gift organizer Elf developed a way to represent up to 26 gifts by assigning a unique alphabetical character to each gift. After each gift was assigned a character, the gift organizer Elf then joined the characters to form the gift ordering code.
+# Santa asked his organizer to order the characters in alphabetical order, but the Elf fell asleep from consuming too much hot chocolate and candy canes! Can you help him out?
+
+
+# def sort_gift_code(code):
+#     return "".join((sorted(code)))
+#
+# print(sort_gift_code('pqksuvy'))
+
+
+# Given a string made up of letters a, b, and/or c, switch the position of letters a and b (change a to b and vice versa). Leave any incidence of c untouched.
+# Example:
+# 'acb' --> 'bca'
+# 'aabacbaa' --> 'bbabcabb'
+
+# def switcheroo(s):
+#     new = ''
+#     for i in s:
+#         if i == "a":
+#             new+="b"
+#         elif i == 'b':
+#             new+= "a"
+#         else: new += i
+#     return new
+# print(switcheroo('ccccccc'))
+
+
+
+
+# Given a mixed array of number and string representations of integers, add up the non-string integers and subtract the total of the string integers.
+
+
+# def div_con(x):
+#     new = 0
+#     stroka =0
+#     for i in x:
+#         if type(i) == int:
+#             new+=i
+#         elif type(i) == str:
+#             stroka+=int(i)
+#     return (new-stroka)
+# print(div_con([9, 3, '7', '3']))
+
+
+
+#
+# Two red beads are placed between every two blue beads. There are N blue beads. After looking at the arrangement below work out the number of red beads.
+# @ @@ @ @@ @ @@ @ @@ @ @@ @
+# Implement a function returning the number of red beads.
+# If there are less than 2 blue beads return 0.
+
+
+# def count_red_beads(n):
+#     if n<2:
+#         return 0
+#     else: return (n-1)*2
+# print(count_red_beads(3))
+
+
+
+# # Your task is to return a number from a string.
+# def filter_string(st):
+#     new = ""
+#     for i in st:
+#         if i.isdigit():
+#             new+=i
+#     return int(new)
+#
+# print(filter_string("aa 112 3dd"))
+
+
+
+
+# This kata is the first of a sequence of four about "Squared Strings".
+# You are given a string of n lines, each substring being n characters long: For example:
+# s = "abcd\nefgh\nijkl\nmnop"
+# We will study some transformations of this square of strings.
+
+
+# def vert_mirror(strng):
+#     new = strng.split('\n')
+#     new2 = []
+#     for i in new:
+#         new2.append(i[::-1])
+#     return '\n'.join(new2)
+#
+# def hor_mirror(strng):
+#     new = strng.split('\n')
+#     return '\n'.join(new[::-1])
+#
+#
+# print(vert_mirror("hSgdHQ\nHnDMao\nClNNxX\niRvxxH\nbqTVvA\nwvSyRu"))
+# print(hor_mirror("lVHt\nJVhv\nCSbg\nyeCt"))
+
+
+
+
+# Your task is to return the sum of Triangular Numbers up-to-and-including the nth Triangular Number.
+# Triangular Number: "any of the series of numbers (1, 3, 6, 10, 15, etc.) obtained by continued summation of the natural numbers 1, 2, 3, 4, 5, etc."
+
+def sum_triangular_numbers(n):
+    if n <= 0:
+        return 0
+    counter = 1
+    counter_two = 0
+    for i in range(n+1):
+        new = i+1
+        for q in range(new):
+           counter_two +=q
+    return counter_two
+
+print(sum_triangular_numbers(943))
